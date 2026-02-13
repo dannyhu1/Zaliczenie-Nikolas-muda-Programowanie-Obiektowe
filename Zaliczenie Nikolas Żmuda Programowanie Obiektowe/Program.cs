@@ -1,4 +1,4 @@
-﻿using LibraryApp.Models;
+using LibraryApp.Models;
 using LibraryApp.Services;
 
 var library = new LibraryService();
@@ -12,10 +12,10 @@ while (running)
     Console.WriteLine("2. Pokaż książki");
     Console.WriteLine("3. Dodaj użytkownika");
     Console.WriteLine("4. Pokaż użytkowników");
-    Console.WriteLine("5. Zapisz dane");
+    Console.WriteLine("5. Wypożycz książkę");
     Console.WriteLine("6. Zwróć książkę");
+    Console.WriteLine("7. Zapisz dane");
     Console.WriteLine("0. Wyjście");
-   
 
     var choice = Console.ReadLine();
 
@@ -44,19 +44,24 @@ while (running)
             break;
 
         case "5":
-            library.Save();
+            Console.Write("ID użytkownika: ");
+            int uid = int.Parse(Console.ReadLine());
+            Console.Write("ID książki: ");
+            int bid = int.Parse(Console.ReadLine());
+            library.BorrowBook(uid, bid);
             break;
 
         case "6":
             Console.Write("ID użytkownika: ");
             int uidReturn = int.Parse(Console.ReadLine());
-
             Console.Write("ID książki: ");
             int bidReturn = int.Parse(Console.ReadLine());
-
             library.ReturnBook(uidReturn, bidReturn);
             break;
 
+        case "7":
+            library.Save();
+            break;
 
         case "0":
             running = false;
