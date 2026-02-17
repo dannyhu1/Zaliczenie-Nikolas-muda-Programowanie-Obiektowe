@@ -23,7 +23,7 @@ public class User
         borrowedBooks.Add(bookId);
     }
 
-    // Zmiana nazwy metody, aby nie kolidowała z return
+  
     public void ReturnBookByUser(int bookId)
     {
         borrowedBooks.Remove(bookId);
